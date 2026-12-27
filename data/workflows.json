@@ -1,0 +1,787 @@
+{
+  "Dental Clinic - Website Booking API": {
+    "active": false,
+    "nodes": [
+      {
+        "id": "Booking Webhook",
+        "name": "Booking Webhook",
+        "type": "webhook",
+        "x": -240,
+        "y": -464
+      },
+      {
+        "id": "Validate & Normalize",
+        "name": "Validate & Normalize",
+        "type": "code",
+        "x": 0,
+        "y": -464
+      },
+      {
+        "id": "Valid?",
+        "name": "Valid?",
+        "type": "if",
+        "x": 240,
+        "y": -464
+      },
+      {
+        "id": "Route Action",
+        "name": "Route Action",
+        "type": "switch",
+        "x": 480,
+        "y": -528
+      },
+      {
+        "id": "Get Day Events",
+        "name": "Get Day Events",
+        "type": "googleCalendar",
+        "x": 720,
+        "y": -768
+      },
+      {
+        "id": "Find Free Slots",
+        "name": "Find Free Slots",
+        "type": "code",
+        "x": 960,
+        "y": -768
+      },
+      {
+        "id": "Check Conflict",
+        "name": "Check Conflict",
+        "type": "googleCalendar",
+        "x": 944,
+        "y": -528
+      },
+      {
+        "id": "Is Slot Free",
+        "name": "Is Slot Free",
+        "type": "code",
+        "x": 1168,
+        "y": -528
+      },
+      {
+        "id": "Slot Free?",
+        "name": "Slot Free?",
+        "type": "if",
+        "x": 1376,
+        "y": -528
+      },
+      {
+        "id": "Create Appointment",
+        "name": "Create Appointment",
+        "type": "googleCalendar",
+        "x": 1600,
+        "y": -608
+      },
+      {
+        "id": "Log to CRM Sheet",
+        "name": "Log to CRM Sheet",
+        "type": "googleSheets",
+        "x": 2480,
+        "y": -576
+      },
+      {
+        "id": "Notify Clinic",
+        "name": "Notify Clinic",
+        "type": "telegram",
+        "x": 2704,
+        "y": -576
+      },
+      {
+        "id": "Format Booked",
+        "name": "Format Booked",
+        "type": "code",
+        "x": 2480,
+        "y": -688
+      },
+      {
+        "id": "Format Slot Busy",
+        "name": "Format Slot Busy",
+        "type": "code",
+        "x": 2704,
+        "y": -432
+      },
+      {
+        "id": "Find Appointment",
+        "name": "Find Appointment",
+        "type": "googleCalendar",
+        "x": 720,
+        "y": -96
+      },
+      {
+        "id": "Match Appointment",
+        "name": "Match Appointment",
+        "type": "code",
+        "x": 960,
+        "y": -96
+      },
+      {
+        "id": "Found?",
+        "name": "Found?",
+        "type": "if",
+        "x": 1200,
+        "y": -96
+      },
+      {
+        "id": "Cancel Appointment",
+        "name": "Cancel Appointment",
+        "type": "googleCalendar",
+        "x": 1440,
+        "y": -144
+      },
+      {
+        "id": "Format Cancelled",
+        "name": "Format Cancelled",
+        "type": "code",
+        "x": 1680,
+        "y": -176
+      },
+      {
+        "id": "Format Not Found",
+        "name": "Format Not Found",
+        "type": "code",
+        "x": 1440,
+        "y": 64
+      },
+      {
+        "id": "Respond to Website",
+        "name": "Respond to Website",
+        "type": "respondToWebhook",
+        "x": 2960,
+        "y": -336
+      },
+      {
+        "id": "Setup Notes",
+        "name": "Setup Notes",
+        "type": "stickyNote",
+        "x": -240,
+        "y": -896
+      },
+      {
+        "id": "Get Phone Bookings",
+        "name": "Get Phone Bookings",
+        "type": "googleCalendar",
+        "x": 720,
+        "y": -528
+      },
+      {
+        "id": "Verify Booking",
+        "name": "Verify Booking",
+        "type": "googleCalendar",
+        "x": 1824,
+        "y": -608
+      },
+      {
+        "id": "Check Double Booking",
+        "name": "Check Double Booking",
+        "type": "code",
+        "x": 2048,
+        "y": -608
+      },
+      {
+        "id": "Confirmed?",
+        "name": "Confirmed?",
+        "type": "if",
+        "x": 2256,
+        "y": -608
+      },
+      {
+        "id": "Remove Duplicate",
+        "name": "Remove Duplicate",
+        "type": "googleCalendar",
+        "x": 2480,
+        "y": -432
+      },
+      {
+        "id": "Mark Cancelled in Sheet",
+        "name": "Mark Cancelled in Sheet",
+        "type": "googleSheets",
+        "x": 1680,
+        "y": -32
+      },
+      {
+        "id": "Notify Cancellation",
+        "name": "Notify Cancellation",
+        "type": "telegram",
+        "x": 1920,
+        "y": -32
+      }
+    ],
+    "edges": [
+      {
+        "from": "Validate & Normalize",
+        "to": "Valid?",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Valid?",
+        "to": "Route Action",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Valid?",
+        "to": "Respond to Website",
+        "branch": 1,
+        "channel": "main"
+      },
+      {
+        "from": "Route Action",
+        "to": "Get Day Events",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Route Action",
+        "to": "Get Phone Bookings",
+        "branch": 1,
+        "channel": "main"
+      },
+      {
+        "from": "Route Action",
+        "to": "Find Appointment",
+        "branch": 2,
+        "channel": "main"
+      },
+      {
+        "from": "Get Day Events",
+        "to": "Find Free Slots",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Find Free Slots",
+        "to": "Respond to Website",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Check Conflict",
+        "to": "Is Slot Free",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Is Slot Free",
+        "to": "Slot Free?",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Slot Free?",
+        "to": "Create Appointment",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Slot Free?",
+        "to": "Format Slot Busy",
+        "branch": 1,
+        "channel": "main"
+      },
+      {
+        "from": "Create Appointment",
+        "to": "Verify Booking",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Log to CRM Sheet",
+        "to": "Notify Clinic",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Format Booked",
+        "to": "Respond to Website",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Format Slot Busy",
+        "to": "Respond to Website",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Find Appointment",
+        "to": "Match Appointment",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Match Appointment",
+        "to": "Found?",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Found?",
+        "to": "Cancel Appointment",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Found?",
+        "to": "Format Not Found",
+        "branch": 1,
+        "channel": "main"
+      },
+      {
+        "from": "Cancel Appointment",
+        "to": "Format Cancelled",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Cancel Appointment",
+        "to": "Mark Cancelled in Sheet",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Format Cancelled",
+        "to": "Respond to Website",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Format Not Found",
+        "to": "Respond to Website",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Booking Webhook",
+        "to": "Validate & Normalize",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Get Phone Bookings",
+        "to": "Check Conflict",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Verify Booking",
+        "to": "Check Double Booking",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Check Double Booking",
+        "to": "Confirmed?",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Confirmed?",
+        "to": "Format Booked",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Confirmed?",
+        "to": "Log to CRM Sheet",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Confirmed?",
+        "to": "Remove Duplicate",
+        "branch": 1,
+        "channel": "main"
+      },
+      {
+        "from": "Remove Duplicate",
+        "to": "Format Slot Busy",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Mark Cancelled in Sheet",
+        "to": "Notify Cancellation",
+        "branch": 0,
+        "channel": "main"
+      }
+    ]
+  },
+  "Automated Business Analytics MIS Report": {
+    "active": false,
+    "nodes": [
+      {
+        "id": "Daily 9AM Trigger",
+        "name": "Daily 9AM Trigger",
+        "type": "scheduleTrigger",
+        "x": -176,
+        "y": 384
+      },
+      {
+        "id": "Manual Test",
+        "name": "Manual Test",
+        "type": "manualTrigger",
+        "x": -176,
+        "y": 576
+      },
+      {
+        "id": "Read Sheet",
+        "name": "Read Sheet",
+        "type": "googleSheets",
+        "x": 48,
+        "y": 384
+      },
+      {
+        "id": "Clean & Validate",
+        "name": "Clean & Validate",
+        "type": "code",
+        "x": 272,
+        "y": 384
+      },
+      {
+        "id": "Quality Low?",
+        "name": "Quality Low?",
+        "type": "if",
+        "x": 496,
+        "y": 96
+      },
+      {
+        "id": "Telegram Quality Alert",
+        "name": "Telegram Quality Alert",
+        "type": "telegram",
+        "x": 720,
+        "y": 96
+      },
+      {
+        "id": "Build AI Prompt",
+        "name": "Build AI Prompt",
+        "type": "code",
+        "x": 496,
+        "y": 288
+      },
+      {
+        "id": "Gemini AI Summary",
+        "name": "Gemini AI Summary",
+        "type": "httpRequest",
+        "x": 720,
+        "y": 288
+      },
+      {
+        "id": "Build HTML Report",
+        "name": "Build HTML Report",
+        "type": "code",
+        "x": 944,
+        "y": 288
+      },
+      {
+        "id": "Prepare MIS Rows",
+        "name": "Prepare MIS Rows",
+        "type": "code",
+        "x": 720,
+        "y": 480
+      },
+      {
+        "id": "Create Excel MIS",
+        "name": "Create Excel MIS",
+        "type": "convertToFile",
+        "x": 944,
+        "y": 480
+      },
+      {
+        "id": "Merge Report + Excel",
+        "name": "Merge Report + Excel",
+        "type": "merge",
+        "x": 1168,
+        "y": 480
+      },
+      {
+        "id": "Prepare Resend Body",
+        "name": "Prepare Resend Body",
+        "type": "code",
+        "x": 1392,
+        "y": 480
+      },
+      {
+        "id": "Send via Resend",
+        "name": "Send via Resend",
+        "type": "httpRequest",
+        "x": 1616,
+        "y": 480
+      },
+      {
+        "id": "Error Trigger",
+        "name": "Error Trigger",
+        "type": "errorTrigger",
+        "x": -1968,
+        "y": 800
+      },
+      {
+        "id": "Telegram Error Alert",
+        "name": "Telegram Error Alert",
+        "type": "telegram",
+        "x": -1744,
+        "y": 800
+      },
+      {
+        "id": "Telegram Poll Timer",
+        "name": "Telegram Poll Timer",
+        "type": "scheduleTrigger",
+        "x": -1968,
+        "y": 192
+      },
+      {
+        "id": "Poll Telegram Files",
+        "name": "Poll Telegram Files",
+        "type": "code",
+        "x": -1744,
+        "y": 192
+      },
+      {
+        "id": "Download Telegram File",
+        "name": "Download Telegram File",
+        "type": "telegram",
+        "x": -1520,
+        "y": 192
+      },
+      {
+        "id": "Company Data Webhook",
+        "name": "Company Data Webhook",
+        "type": "webhook",
+        "x": -1520,
+        "y": 384
+      },
+      {
+        "id": "Standardize Input",
+        "name": "Standardize Input",
+        "type": "code",
+        "x": -1296,
+        "y": 192
+      },
+      {
+        "id": "File Type?",
+        "name": "File Type?",
+        "type": "switch",
+        "x": -1072,
+        "y": 176
+      },
+      {
+        "id": "Extract CSV",
+        "name": "Extract CSV",
+        "type": "extractFromFile",
+        "x": -848,
+        "y": 0
+      },
+      {
+        "id": "Extract Excel",
+        "name": "Extract Excel",
+        "type": "extractFromFile",
+        "x": -848,
+        "y": 192
+      },
+      {
+        "id": "JSON Rows",
+        "name": "JSON Rows",
+        "type": "code",
+        "x": -848,
+        "y": 480
+      },
+      {
+        "id": "Normalize Columns",
+        "name": "Normalize Columns",
+        "type": "code",
+        "x": -624,
+        "y": 192
+      },
+      {
+        "id": "Append to Sheet",
+        "name": "Append to Sheet",
+        "type": "googleSheets",
+        "x": -400,
+        "y": 192
+      },
+      {
+        "id": "New Data Ready",
+        "name": "New Data Ready",
+        "type": "code",
+        "x": -176,
+        "y": 192
+      }
+    ],
+    "edges": [
+      {
+        "from": "Daily 9AM Trigger",
+        "to": "Read Sheet",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Manual Test",
+        "to": "Read Sheet",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Read Sheet",
+        "to": "Clean & Validate",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Clean & Validate",
+        "to": "Quality Low?",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Clean & Validate",
+        "to": "Build AI Prompt",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Clean & Validate",
+        "to": "Prepare MIS Rows",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Quality Low?",
+        "to": "Telegram Quality Alert",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Build AI Prompt",
+        "to": "Gemini AI Summary",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Gemini AI Summary",
+        "to": "Build HTML Report",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Build HTML Report",
+        "to": "Merge Report + Excel",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Prepare MIS Rows",
+        "to": "Create Excel MIS",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Create Excel MIS",
+        "to": "Merge Report + Excel",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Merge Report + Excel",
+        "to": "Prepare Resend Body",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Prepare Resend Body",
+        "to": "Send via Resend",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Error Trigger",
+        "to": "Telegram Error Alert",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Telegram Poll Timer",
+        "to": "Poll Telegram Files",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Poll Telegram Files",
+        "to": "Download Telegram File",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Download Telegram File",
+        "to": "Standardize Input",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Company Data Webhook",
+        "to": "Standardize Input",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Standardize Input",
+        "to": "File Type?",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "File Type?",
+        "to": "Extract CSV",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "File Type?",
+        "to": "Extract Excel",
+        "branch": 1,
+        "channel": "main"
+      },
+      {
+        "from": "File Type?",
+        "to": "JSON Rows",
+        "branch": 2,
+        "channel": "main"
+      },
+      {
+        "from": "Extract CSV",
+        "to": "Normalize Columns",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Extract Excel",
+        "to": "Normalize Columns",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "JSON Rows",
+        "to": "Normalize Columns",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Normalize Columns",
+        "to": "Append to Sheet",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "Append to Sheet",
+        "to": "New Data Ready",
+        "branch": 0,
+        "channel": "main"
+      },
+      {
+        "from": "New Data Ready",
+        "to": "Read Sheet",
+        "branch": 0,
+        "channel": "main"
+      }
+    ]
+  }
+}
